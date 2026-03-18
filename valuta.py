@@ -1,6 +1,7 @@
 import argparse
 from pathlib import Path
 
+import requests
 from dotenv import load_dotenv
 import os
 
@@ -17,6 +18,12 @@ def get_api_key(cli_key: str |None) -> str | None:
     load_dotenv(ENV_FILE)
     return os.getenv("API_KEY")
 
+def convert_currency(api_key: str, from_currency: str, to_currency: str, amount: float) -> dict:
+    url = f"https://v6.exchangerate-api.com/v6/{api_key}/pair/{from_currency}/{to_currency}/{amount}"
+    response = requests.get(url, timeout=10)
+    response.raise_for_status()
+    return response.json()
+
 parser = argparse.ArgumentParser()
 parser.add_argument("--key")
 args = parser.parse_args()
@@ -26,3 +33,4 @@ api_key = get_api_key(args.key)
 from_currency = input("From currency (for example USD): ").strip().upper()
 to_currency = input("To currency (for example DKK): ").strip().upper()
 amount = float(input("Amount: ").strip())
+
