@@ -24,11 +24,18 @@ def convert_currency(api_key: str, from_currency: str, to_currency: str, amount:
     response.raise_for_status()
     return response.json()
 
-parser = argparse.ArgumentParser()
-parser.add_argument("--key")
+
+parser = argparse.ArgumentParser(description="CLI tool for currency conversion")
+parser.add_argument("--key", help="API key required for ExchangeRate-API")
 args = parser.parse_args()
 
 api_key = get_api_key(args.key)
+
+if not api_key:
+    print("No API key found.")
+    print("Run the program like this the first time:")
+    print("python valuta.py --key YOUR_API_KEY")
+    raise SystemExit(1)
 
 from_currency = input("From currency (for example USD): ").strip().upper()
 to_currency = input("To currency (for example DKK): ").strip().upper()
