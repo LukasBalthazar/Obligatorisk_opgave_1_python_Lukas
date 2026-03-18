@@ -39,7 +39,13 @@ if not api_key:
 
 from_currency = input("From currency (for example USD): ").strip().upper()
 to_currency = input("To currency (for example DKK): ").strip().upper()
-amount = float(input("Amount: ").strip())
+
+try:
+    amount = float(input("Amount: ").strip())
+except ValueError:
+    print("Amount must be a number.")
+    raise SystemExit(1)
+
 
 data = convert_currency(api_key, from_currency, to_currency, amount)
 
