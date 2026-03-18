@@ -34,3 +34,10 @@ from_currency = input("From currency (for example USD): ").strip().upper()
 to_currency = input("To currency (for example DKK): ").strip().upper()
 amount = float(input("Amount: ").strip())
 
+data = convert_currency(api_key, from_currency, to_currency, amount)
+
+conversion_result = data["conversion_result"]
+conversion_rate = data["conversion_rate"]
+
+print()
+print(f"{amount} {from_currency} = {conversion_result} {to_currency}")
