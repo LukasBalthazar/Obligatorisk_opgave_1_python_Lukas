@@ -22,4 +22,7 @@ parser.add_argument("--key")
 args = parser.parse_args()
 
 api_key = get_api_key(args.key)
-print(api_key)
+
+from_currency = input("From currency (for example USD): ").strip().upper()
+to_currency = input("To currency (for example DKK): ").strip().upper()
+amount = float(input("Amount: ").strip())
