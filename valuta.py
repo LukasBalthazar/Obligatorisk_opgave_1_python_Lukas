@@ -46,11 +46,20 @@ except ValueError:
     print("Amount must be a number.")
     raise SystemExit(1)
 
+try:
+    data = convert_currency(api_key, from_currency, to_currency, amount)
+except requests.RequestException:
+    print("Could not connect to the API.")
+    raise SystemExit(1)
 
-data = convert_currency(api_key, from_currency, to_currency, amount)
+if data.get("result") != "success":
+    error_type = data.get("error-type", "unknown error")
+    print(f"API error: {error_type}")
+    raise SystemExit(1)
 
 conversion_result = data["conversion_result"]
 conversion_rate = data["conversion_rate"]
 
 print()
 print(f"{amount} {from_currency} = {conversion_result} {to_currency}")
+print(f"Rate: 1 {from_currency} = {conversion_rate} {to_currency}")
